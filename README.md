@@ -15,11 +15,15 @@ A square-ish photo with the face near the centre or top looks best.
 Double-click `index.html`, or run `python3 -m http.server 8000` and open http://localhost:8000
 
 ## Timeline
-0–10 s colourful bouquet builds (sunflowers, roses, gerberas, daisies, hydrangeas) · 11.6 s golden whirlpool ·
-13.5 s the whirlpool collapses into a star and explodes (flash + shockwave) · 14.5 s the photo's characters fly back
-and lock in from the centre outward as the photo swings round to face you · 18.3 s a shine sweeps across ·
-19.5 s gold frame and mini flowers · 20.7 s message is written · 24 s+ fireworks, floating hearts, petals ·
-27.5 s replay button
+0–4.5 s rose stems grow out of the soil and leaves unfold · 4.5–6.5 s buds appear · 6.2–9.6 s they open into
+red, pink and white roses · 9.5–11 s the stems gather into a bouquet, a pink paper wrap forms and a red satin bow
+is tied, petals fall · 13 s golden whirlpool · 14.9 s the whirlpool collapses into a star and explodes ·
+15.9 s the photo assembles as **hex art** (the bytes of the name in `config.js`, e.g. `56 69 6A…` for "Vijaykumar")
+while it swings round to face you · 19.7 s the hex art dissolves, centre outward, into the real photo ·
+20.9 s mini roses bloom around it · 22.1 s message is written · 25.5 s+ fireworks, hearts, petals ·
+28.9 s replay button
+
+**Touch the photo** (after it has turned clear) and that spot turns back into hex art for a moment.
 
 ## Photo tips
 The photo is drawn as colour ASCII art: each character is chosen by brightness.
