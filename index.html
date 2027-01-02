@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0; height: 100%; background: #000; overflow: hidden;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent; touch-action: none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+  #bg { z-index: 0; } #ph { z-index: 1; } #gl { z-index: 2; } #fx { z-index: 3; }
+  #start {
+    position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; color: #f3dca0;
+    background: radial-gradient(ellipse at center, rgba(40,30,5,.55), rgba(0,0,0,.2) 60%);
+    cursor: pointer; transition: opacity .9s ease; text-align: center; padding: 24px;
+  }
+  #start.hide { opacity: 0; pointer-events: none; }
+  #start .flower { font-size: 64px; animation: pulse 1.8s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255,200,60,.6)); }
+  #start .for { font-family: "Dancing Script", Georgia, serif; font-size: 34px; color: #ffe19a; text-shadow: 0 0 14px rgba(255,190,60,.55); }
+  #start .tap {
+    font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #cdb98a;
+    border: 1px solid rgba(255,215,120,.45); border-radius: 999px; padding: 12px 22px;
+    animation: glow 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 rgba(255,200,80,0); } 50% { box-shadow: 0 0 22px rgba(255,200,80,.45); } }
+  .btn {
+    position: fixed; z-index: 4; border: 1px solid rgba(255,215,120,.4); background: rgba(0,0,0,.45);
+    color: #f3dca0; border-radius: 999px; font-size: 15px; padding: 10px 18px;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); cursor: pointer;
+    transition: opacity .8s ease; opacity: 0; pointer-events: none;
+  }
+  .btn.show { opacity: 1; pointer-events: auto; }
+  #mute { top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); padding: 8px 12px; }
+  #replay { bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+  #err { position: fixed; left: 8px; bottom: 8px; z-index: 9; color: #f88; font: 12px monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="ph"></canvas>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="start">
+  <div class="flower">🌻</div>
+  <div class="for" id="forName"></div>
+  <div class="tap" id="tapText">Tap to open</div>
+</div>
+<button class="btn" id="mute" aria-label="Mute">🔊</button>
+<button class="btn" id="replay">↻ Replay</button>
+<div id="err"></div>
+
+<audio id="music" preload="auto" loop playsinline></audio>
+
+<script src="config.js"></script>
+<script src="bouquet.js"></script>
+</body>
+</html>
